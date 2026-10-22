@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ================================================================= -->
+<!-- HỆ THỐNG QUẢN LÝ THƯ VIỆN TRƯỜNG HỌC (JAVA RMI)                   -->
+<!-- Ant Build Script tương thích 100% mọi phiên bản NetBeans           -->
+<!-- Tương thích mọi đường dẫn kể cả tiếng Việt có dấu và OneDrive     -->
+<!-- ================================================================= -->
+<project name="DoAnLapTrinhMang" default="default" basedir=".">
+    <description>Builds, tests, and runs the project DoAnLapTrinhMang.</description>
+    <import file="${basedir}/nbproject/build-impl.xml"/>
+
+    <!-- Tự động đồng bộ các file .class sang thư mục bin sau khi compile -->
+    <target name="-post-compile">
+        <mkdir dir="${basedir}/bin"/>
+        <copy todir="${basedir}/bin" overwrite="true" failonerror="false">
+            <fileset dir="${build.classes.dir}"/>
+        </copy>
+    </target>
+
+    <!-- Path chạy ứng dụng sử dụng đường dẫn tương đối (chống lỗi tiếng Việt có dấu trong đường dẫn thư mục) -->
+    <path id="app.classpath">
+        <pathelement path="build/classes"/>
+        <pathelement path="bin"/>
+        <pathelement path="dist/DoAnLapTrinhMang.jar"/>
+    </path>
+
+    <!-- GHI ĐÈ target run-single của NetBeans: Đảm bảo Run File (Shift+F6) chạy 100% mượt mà trên đường dẫn tiếng Việt / OneDrive -->
+    <target name="run-single" depends="init,compile-single" description="Run a single class safely without unicode path issues">
+        <fail unless="run.class">Must select one file in the IDE or set run.class</fail>
+        <java fork="true" classname="${run.class}" dir="${basedir}">
+            <jvmarg value="-Dfile.encoding=UTF-8"/>
+            <jvmarg line="${run.jvmargs}"/>
+            <jvmarg line="${run.jvmargs.ide}"/>
+            <jvmarg value="-cp"/>
+            <jvmarg value="build/classes;bin;dist/DoAnLapTrinhMang.jar"/>
+            <arg line="${application.args}"/>
+        </java>
+    </target>
+
+    <!-- GHI ĐÈ target run của NetBeans: Đảm bảo Run Project (F6) chạy 100% mượt mà -->
+    <target name="run" depends="init,compile" description="Run main class safely without unicode path issues">
+        <java fork="true" classname="${main.class}" dir="${basedir}">
+            <jvmarg value="-Dfile.encoding=UTF-8"/>
+            <jvmarg line="${run.jvmargs}"/>
+            <jvmarg line="${run.jvmargs.ide}"/>
+            <jvmarg value="-cp"/>
+            <jvmarg value="build/classes;bin;dist/DoAnLapTrinhMang.jar"/>
+            <arg line="${application.args}"/>
+        </java>
+    </target>
+
+    <!-- Custom Target: Chạy Máy Chủ RMI (Server GUI) -->
+    <target name="run-server" depends="compile" description="Chạy Máy Chủ RMI (Server Dashboard)">
+        <java classname="com.library.server.ServerMain" fork="true" dir="${basedir}">
+            <jvmarg value="-Dfile.encoding=UTF-8"/>
+            <jvmarg value="-cp"/>
+            <jvmarg value="build/classes;bin;dist/DoAnLapTrinhMang.jar"/>
+        </java>
+    </target>
+
+    <!-- Custom Target: Chạy Giao Diện Độc Giả (Client GUI) -->
+    <target name="run-client" depends="compile" description="Chạy Giao Diện Độc Giả (Client GUI)">
+        <java classname="com.library.client.ClientMain" fork="true" dir="${basedir}">
+            <jvmarg value="-Dfile.encoding=UTF-8"/>
+            <jvmarg value="-cp"/>
+            <jvmarg value="build/classes;bin;dist/DoAnLapTrinhMang.jar"/>
+        </java>
+    </target>
+
+    <!-- Custom Target: Chạy Kiểm Thử Tranh Chấp Đa Luồng -->
+    <target name="run-concurrency-test" depends="compile" description="Chạy Kiểm Thử Tranh Chấp Đa Luồng">
+        <java classname="com.library.test.ConcurrencyTest" fork="true" dir="${basedir}">
+            <jvmarg value="-Dfile.encoding=UTF-8"/>
+            <jvmarg value="-cp"/>
+            <jvmarg value="build/classes;bin;dist/DoAnLapTrinhMang.jar"/>
+        </java>
+    </target>
+
+    <!-- Custom Target: Chạy Kiểm Thử Tích Hợp Hệ Thống -->
+    <target name="run-integration-test" depends="compile" description="Chạy Kiểm Thử Tích Hợp">
+        <java classname="com.library.test.IntegrationTest" fork="true" dir="${basedir}">
+            <jvmarg value="-Dfile.encoding=UTF-8"/>
+            <jvmarg value="-cp"/>
+            <jvmarg value="build/classes;bin;dist/DoAnLapTrinhMang.jar"/>
+        </java>
+    </target>
+
+    <!-- Custom Target: Chạy Client Giao Diện Dòng Lệnh -->
+    <target name="run-client-cli" depends="compile" description="Chạy Client Dòng Lệnh (Console CLI)">
+        <java classname="com.library.client.cli.ClientCLI" fork="true" dir="${basedir}">
+            <jvmarg value="-Dfile.encoding=UTF-8"/>
+            <jvmarg value="-cp"/>
+            <jvmarg value="build/classes;bin;dist/DoAnLapTrinhMang.jar"/>
+        </java>
+    </target>
+</project>
